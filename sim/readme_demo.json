@@ -1,0 +1,11 @@
+[
+  {"t": 0, "do": "state", "state": "idle", "rot": 0},
+  {"t": 1.5, "do": "claude_ask", "tool": "Bash", "hint": "npm run build"},
+  {"t": 4.0, "do": "approve"},
+  {"t": 7.0, "do": "ping", "kind": "ask", "from": "Codex", "text": "Bash: git push origin main"},
+  {"t": 10.5, "do": "ping", "kind": "done", "from": "Codex", "text": "my-app"},
+  {"t": 13.5, "do": "ping", "kind": "done", "from": "Antigravity", "text": "notes"},
+  {"t": 16.5, "do": "ping", "kind": "done", "from": "WorkBuddy", "text": "report"},
+  {"t": 20.0, "do": "trick", "gif": "trick_psychic.gif"},
+  {"t": 25.0, "do": "end"}
+]

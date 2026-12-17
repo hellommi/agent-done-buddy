@@ -1,0 +1,22 @@
+# build output
+firmware/.pio/
+firmware/data/
+release/
+*.readback
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# local files that must never be published
+*denylist*.txt
+device.txt
+ping.log
+*.bak-*
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

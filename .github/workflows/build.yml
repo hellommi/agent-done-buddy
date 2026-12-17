@@ -1,0 +1,71 @@
+# Builds the firmware and the character pack image on GitHub's machines, so
+# the published binaries carry no local build paths. Pushing a tag such as
+# v1.0.0 also attaches them to a GitHub release.
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Optional repository secret PRIVACY_DENYLIST: your own words to block,
+      # one per line (never commit that list).
+      - name: Scan for personal details
+        env:
+          PRIVACY_DENYLIST: ${{ secrets.PRIVACY_DENYLIST }}
+        run: python scripts/privacy_scan.py
+
+  firmware:
+    needs: privacy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Build firmware
+        working-directory: firmware
+        run: pio run -e m5stick-s3
+      - name: Build character pack image (mew)
+        working-directory: firmware
+        run: |
+          rm -rf data && mkdir -p data/characters/mew
+          cp characters/mew/*.gif characters/mew/manifest.json data/characters/mew/
+          pio run -e m5stick-s3 -t buildfs
+      - name: Collect release files
+        run: |
+          mkdir -p release
+          B=firmware/.pio/build/m5stick-s3
+          cp $B/firmware.bin $B/bootloader.bin $B/partitions.bin $B/littlefs.bin release/
+          cp ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin release/
+          cp scripts/flash.py release/
+          (cd release && sha256sum *.bin > SHA256SUMS.txt)
+          ls -l release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-buddy-s3-firmware
+          path: release/
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*

@@ -1,0 +1,15 @@
+[
+  {"t": 0, "do": "state", "state": "idle", "rot": 0},
+  {"t": 2.5, "do": "claude_ask", "tool": "Bash", "hint": "npm run build"},
+  {"t": 5.0, "do": "approve"},
+  {"t": 9.0, "do": "ping", "kind": "ask", "from": "Codex", "text": "Bash: git push origin main"},
+  {"t": 11.0, "do": "claude_done"},
+  {"t": 13.0, "do": "ping", "kind": "done", "from": "Codex", "text": "mew-site"},
+  {"t": 17.0, "do": "ping", "kind": "done", "from": "Antigravity", "text": "notes"},
+  {"t": 21.0, "do": "ping", "kind": "done", "from": "WorkBuddy", "text": "report"},
+  {"t": 27.5, "do": "trick", "gif": "trick_psychic.gif"},
+  {"t": 33.0, "do": "trick", "gif": "trick_wave.gif"},
+  {"t": 38.5, "do": "trick", "gif": "trick_sing.gif"},
+  {"t": 44.5, "do": "clock", "datetime": "2026-11-30T21:54:10"},
+  {"t": 51.0, "do": "end"}
+]
