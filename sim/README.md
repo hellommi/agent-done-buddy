@@ -39,7 +39,7 @@ python sim/sim_screen.py sim/readme_demo.json docs/demo.gif --scale 2 --fps 15  
 | `claude_ask` | `tool`、`hint` | Claude 要批准：批准界面、一声 1200 Hz、角色进入 attention |
 | `approve` | 可选 `clear_after`（秒，默认 0.6） | 按正面键批准，5 秒内批完冒爱心 |
 | `claude_done` | — | Claude 跑完的两声 |
-| `trick` | `gif`（如 `trick_wave.gif`） | 长按右侧键放小剧场 |
+| `trick` | `gif`（如 `trick_wave.gif`；角色包里没有这个文件时，按包里 `tricks` 列表轮流放） | 长按右侧键放小剧场 |
 | `shake` | — | 摇一下：晕 2 秒 |
 | `msg` | `text` 或 `lines`（最多显示后 3 行） | 底部的消息 |
 | `clock` | `datetime`（如 `2026-11-30T21:54:10`），或 `on: false` | 充电时钟画面，按这个时间走，作息规则照固件 |

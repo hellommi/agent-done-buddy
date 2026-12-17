@@ -2,13 +2,13 @@
 
 把 M5Stack StickS3 做成一只桌面宠物，同时当电脑上 AI agent 的提醒器：Claude 要你批准时，可以直接在设备上按键批准；Codex、Antigravity、WorkBuddy 要你批准或干完活时，它会用不同的声音叫你。
 
-固件基于 Anthropic 的 [claude-desktop-buddy](https://github.com/anthropics/claude-desktop-buddy)（MIT）的 StickS3 社区移植版 [openalchemy/claude-desktop-buddy-s3](https://github.com/openalchemy/claude-desktop-buddy-s3)（提交 `1304483`）。仓库里带一个梦幻角色包，是同人作品，见文末[声明](#许可和声明)。
+固件基于 Anthropic 的 [claude-desktop-buddy](https://github.com/anthropics/claude-desktop-buddy)（MIT）的 StickS3 社区移植版 [openalchemy/claude-desktop-buddy-s3](https://github.com/openalchemy/claude-desktop-buddy-s3)（提交 `1304483`）。仓库里带梦幻、皮卡丘、伊布、耿鬼四个角色包，都是同人作品，见文末[声明](#许可和声明)。
 
 <p align="center"><img src="docs/demo.gif" width="270" alt="设备屏幕演示：Claude 要批准、按键批准后冒爱心、Codex 要批准、Codex / Antigravity / WorkBuddy 依次完成、超能爆发小剧场"></p>
 
 <p align="center"><sub>屏幕模拟画面（按固件画法重画，没有声音）：Claude 要批准 → 批准后冒爱心 → Codex 要批准 → 三家依次完成 → 小剧场</sub></p>
 
-*English: a desk pet for the M5Stack StickS3 that doubles as a notifier for AI coding agents. Claude Desktop approval prompts can be answered on the device; Codex, Antigravity and WorkBuddy hooks make it chime with a different tone per agent. Based on the community StickS3 port of Anthropic's MIT-licensed claude-desktop-buddy. Quick start below: download the release, flash with `scripts/flash.py`, pair it (in Claude Desktop, or without Claude in Windows Bluetooth settings by typing the 6-digit code the stick shows), run `windows\install.ps1`.*
+*English: a desk pet for the M5Stack StickS3 that doubles as a notifier for AI coding agents. Claude Desktop approval prompts can be answered on the device; Codex, Antigravity and WorkBuddy hooks make it chime with a different tone per agent. Based on the community StickS3 port of Anthropic's MIT-licensed claude-desktop-buddy. Ships four fan-made character packs (Mew by default, plus Pikachu, Eevee and Gengar built from PokeAPI/sprites); they are not covered by the MIT license. Quick start below: download the release, flash with `scripts/flash.py`, pair it (in Claude Desktop, or without Claude in Windows Bluetooth settings by typing the 6-digit code the stick shows), run `windows\install.ps1`.*
 
 ## 能做什么
 
@@ -34,7 +34,7 @@
 
 ### 1. 下载固件
 
-到 [Releases](../../releases) 下载最新版的全部文件，放进一个文件夹：`firmware.bin`、`littlefs.bin`（梦幻角色包）、`bootloader.bin`、`partitions.bin`、`boot_app0.bin`、`flash.py`（`SHA256SUMS.txt` 是校验值）。这些文件由 GitHub 在线编译（见 `.github/workflows/build.yml`）。还没有发布版时，可以登录 GitHub，在 Actions 页最近一次成功的 build 里下载 `agent-buddy-s3-firmware`，下载的是 zip，先解压。
+到 [Releases](../../releases) 下载最新版的全部文件，放进一个文件夹：`firmware.bin`、`littlefs.bin`（梦幻角色包）、`littlefs-pikachu.bin` / `littlefs-eevee.bin` / `littlefs-gengar.bin`（另外三个角色包）、`bootloader.bin`、`partitions.bin`、`boot_app0.bin`、`flash.py`（`SHA256SUMS.txt` 是校验值）。这些文件由 GitHub 在线编译（见 `.github/workflows/build.yml`）。还没有发布版时，可以登录 GitHub，在 Actions 页最近一次成功的 build 里下载 `agent-buddy-s3-firmware`，下载的是 zip，先解压。
 
 ### 2. 刷进设备
 
@@ -46,6 +46,7 @@ python flash.py 下载的文件夹 --first-time
 运行后按提示进下载模式：用数据线连电脑，长按侧面电源键 2 到 5 秒，看到机身里的绿灯快速闪烁就松手，屏幕会黑。脚本认出设备后自动写入、整段回读核对，最后让设备重启。
 
 - `--first-time` 会连引导程序和分区表一起写，第一次刷（比如设备还是出厂固件）时用。以后更新只要 `python flash.py 文件夹`（固件 + 角色包），或 `--pack-only`、`--firmware-only`。
+- 默认刷梦幻。想要别的角色加 `--pack pikachu`（或 `eevee`、`gengar`），见下面的[换角色](#换角色)。
 - 设置、统计和蓝牙配对存在另一块区域，刷机不会动它们。
 - 每次刷机都要先进下载模式：这个固件占用了一根 USB 数据线，设备正常运行时电脑没法通过 USB 刷它。
 
@@ -113,6 +114,27 @@ powershell -ExecutionPolicy Bypass -File windows\install.ps1
 
 固件播放规则和这些动画为什么这样做，见 [tools/mew-pack/README.md](tools/mew-pack/README.md)。
 
+## 换角色
+
+<p align="center"><img src="tools/sprite-pack/preview.png" width="540" alt="皮卡丘、伊布、耿鬼在屏幕上的样子"></p>
+
+| 角色 | 文件夹 | 刷机用的文件 |
+|---|---|---|
+| 梦幻（默认） | `firmware/characters/mew/` | `littlefs.bin` |
+| 皮卡丘 | `firmware/characters/pikachu/` | `littlefs-pikachu.bin` |
+| 伊布 | `firmware/characters/eevee/` | `littlefs-eevee.bin` |
+| 耿鬼 | `firmware/characters/gengar/` | `littlefs-gengar.bin` |
+
+设备上一次只放一个角色。换成皮卡丘（只刷角色包，固件、设置和配对不动）：
+
+```powershell
+python flash.py 下载的文件夹 --pack-only --pack pikachu
+```
+
+换回梦幻就是不带 `--pack` 的 `--pack-only`。装了 Claude 桌面版的，也可以在 Open Hardware Buddy 窗口里把角色文件夹拖进去传给设备（原版功能，见 [firmware/README.md](firmware/README.md)），不用进下载模式。
+
+皮卡丘、伊布、耿鬼各用一张原图做成，动作借用梦幻包里只移动、缩放、翻转的那些（飘、绕圈、冲刺、蹦跳、比心、转晕等），没有梦幻专用的大脸、仰躺和蜷着睡；长按侧键的小剧场有两个。**这三个包在屏幕模拟里看过，还没刷进真机试过。** 怎么生成的、原图出处见 [tools/sprite-pack/README.md](tools/sprite-pack/README.md)。
+
 ## 和原版相比改了什么
 
 源码在 `firmware/`。
@@ -141,9 +163,9 @@ powershell -ExecutionPolicy Bypass -File windows\install.ps1
 
 ## 其他
 
-- **改动画、重新生成梦幻包**：[tools/mew-pack/README.md](tools/mew-pack/README.md)。想换别的角色，按原版的角色包格式做一个文件夹放进 `firmware/characters/`，见 [firmware/README.md](firmware/README.md)。
+- **改动画、重新生成梦幻包**：[tools/mew-pack/README.md](tools/mew-pack/README.md)。**用一张像素图做新角色**：[tools/sprite-pack/README.md](tools/sprite-pack/README.md)。角色包格式见 [firmware/README.md](firmware/README.md)。
 - **屏幕模拟**（录演示视频用）：[sim/README.md](sim/README.md)。
-- **自己编译固件**：装 PlatformIO（`pip install platformio`），在 `firmware/` 里运行 `pio run`；角色包镜像：把 `characters/mew` 复制到 `data/characters/mew`，再运行 `pio run -t buildfs`。生成的文件在 `firmware/.pio/build/m5stick-s3/`。
+- **自己编译固件**：装 PlatformIO（`pip install platformio`），在 `firmware/` 里运行 `pio run`；角色包镜像：把 `characters/mew`（或别的角色文件夹，一次只放一个）复制到 `data/characters/` 下，再运行 `pio run -t buildfs`。生成的文件在 `firmware/.pio/build/m5stick-s3/`。
 
 ### 发布前的隐私检查
 
@@ -154,5 +176,6 @@ powershell -ExecutionPolicy Bypass -File windows\install.ps1
 - 代码：MIT，见 [LICENSE](LICENSE)，保留了 Anthropic 原版的版权声明。
 - `firmware/characters/bufo/`：原版自带的第三方表情图，不在 MIT 许可内，见该文件夹的 README。
 - `firmware/characters/mew/` 和 `tools/mew-pack/` 里的梦幻图：**同人作品，非官方，不收费，不用于商业**。宝可梦和梦幻的版权归 Nintendo、Creatures、GAME FREAK 所有，这些图不在 MIT 许可内。底图那只小梦幻不是本项目画的；睡觉、大脸、仰躺和三个小剧场的姿势由 Google Gemini 照着底图生成。权利人如有异议，会删除这部分。
+- `firmware/characters/pikachu/`、`eevee/`、`gengar/` 和 `tools/sprite-pack/` 里的图：同样是**同人作品，非官方，不收费，不用于商业**，不在 MIT 许可内。原图来自 [PokeAPI/sprites](https://github.com/PokeAPI/sprites) 里黑白代的 25 号、133 号、94 号动态像素图，形象版权归 Nintendo、Creatures、GAME FREAK 所有。权利人如有异议，会删除这部分。
 - `sim/glcdfont.json` 是 Adafruit GFX 库的 6×8 字体（BSD 许可）。
 - 本项目和 Anthropic、OpenAI、Google、腾讯、Nintendo 都没有关系。

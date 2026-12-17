@@ -1,0 +1,53 @@
+{
+  "name": "pikachu",
+  "colors": {
+    "body": "#F6D33C",
+    "bg": "#000000",
+    "text": "#FFFFFF",
+    "textDim": "#909090",
+    "ink": "#000000"
+  },
+  "states": {
+    "sleep": [
+      "sleep_0.gif",
+      "sleep_1.gif"
+    ],
+    "idle": [
+      "idle_0.gif",
+      "idle_1.gif",
+      "idle_2.gif",
+      "idle_3.gif",
+      "idle_4.gif",
+      "idle_5.gif",
+      "idle_6.gif",
+      "idle_7.gif",
+      "idle_8.gif"
+    ],
+    "busy": [
+      "busy_0.gif",
+      "busy_1.gif",
+      "busy_2.gif"
+    ],
+    "attention": [
+      "attention_0.gif",
+      "attention_1.gif"
+    ],
+    "celebrate": [
+      "celebrate_0.gif",
+      "celebrate_1.gif",
+      "celebrate_2.gif"
+    ],
+    "dizzy": [
+      "dizzy_0.gif",
+      "dizzy_1.gif"
+    ],
+    "heart": [
+      "heart_0.gif",
+      "heart_1.gif"
+    ]
+  },
+  "tricks": [
+    "idle_6.gif",
+    "idle_4.gif"
+  ]
+}

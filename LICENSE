@@ -15,4 +15,5 @@ Not covered by the MIT license above:
 
 - firmware/characters/bufo/: GIFs from the community "bufo" emoji set (https://bufo.zone), redistributed by the upstream project; all rights remain with their creators. See firmware/characters/bufo/README.md.
 - firmware/characters/mew/ and the images in tools/mew-pack/ (mew_original.gif, art/, preview images): unofficial, non-commercial fan work. Pokémon and Mew are (c) Nintendo / Creatures / GAME FREAK. See firmware/characters/mew/NOTICE.md.
+- firmware/characters/pikachu/, eevee/, gengar/ and the images in tools/sprite-pack/ (sources/, preview.png): animations built from the Black/White animated sprites #25, #133 and #94 of PokeAPI/sprites (https://github.com/PokeAPI/sprites). Pokémon, Pikachu, Eevee and Gengar are (c) Nintendo / Creatures / GAME FREAK; unofficial, non-commercial fan use. See the NOTICE.md in each folder.
 - sim/glcdfont.json: the 6x8 font from the Adafruit GFX Library, BSD license, Copyright (c) 2012 Adafruit Industries.

@@ -1,4 +1,4 @@
-# Builds the firmware and the character pack image on GitHub's machines, so
+# Builds the firmware and the character pack images on GitHub's machines, so
 # the published binaries carry no local build paths. Pushing a tag such as
 # v1.0.0 also attaches them to a GitHub release.
 name: build
@@ -45,17 +45,25 @@ jobs:
       - name: Build firmware
         working-directory: firmware
         run: pio run -e m5stick-s3
-      - name: Build character pack image (mew)
+      # One image per character (the firmware shows the first one it finds):
+      # littlefs.bin = mew (the default), littlefs-<name>.bin for the others.
+      - name: Build character pack images
         working-directory: firmware
         run: |
-          rm -rf data && mkdir -p data/characters/mew
-          cp characters/mew/*.gif characters/mew/manifest.json data/characters/mew/
-          pio run -e m5stick-s3 -t buildfs
+          mkdir -p ../release
+          for p in mew pikachu eevee gengar; do
+            rm -rf data && mkdir -p data/characters/$p
+            cp characters/$p/*.gif characters/$p/manifest.json data/characters/$p/
+            rm -f .pio/build/m5stick-s3/littlefs.bin
+            pio run -e m5stick-s3 -t buildfs
+            if [ "$p" = mew ]; then out=littlefs.bin; else out=littlefs-$p.bin; fi
+            cp .pio/build/m5stick-s3/littlefs.bin ../release/$out
+          done
       - name: Collect release files
         run: |
           mkdir -p release
           B=firmware/.pio/build/m5stick-s3
-          cp $B/firmware.bin $B/bootloader.bin $B/partitions.bin $B/littlefs.bin release/
+          cp $B/firmware.bin $B/bootloader.bin $B/partitions.bin release/
           cp ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin release/
           cp scripts/flash.py release/
           (cd release && sha256sum *.bin > SHA256SUMS.txt)

@@ -9,11 +9,14 @@ Usage:
   pip install "esptool>=5"       # the dashed command names below need esptool 5
   python scripts/flash.py RELEASE_DIR            # firmware + character pack
   python scripts/flash.py RELEASE_DIR --pack-only
+  python scripts/flash.py RELEASE_DIR --pack-only --pack pikachu
   python scripts/flash.py RELEASE_DIR --first-time
 
 RELEASE_DIR holds the files from a GitHub release or the CI artifact:
   firmware.bin (0x10000), littlefs.bin (0x210000), and for --first-time also
   bootloader.bin (0x0), partitions.bin (0x8000), boot_app0.bin (0xe000).
+The stick holds one character at a time. littlefs.bin is the Mew pack;
+--pack pikachu (eevee, gengar) writes littlefs-pikachu.bin there instead.
 --first-time is for a stick that has never run this firmware (for example
 straight from the factory): it also writes the bootloader and partition
 table. Settings, stats and Bluetooth pairing live in a separate area (NVS)
@@ -76,6 +79,8 @@ def main():
     g.add_argument("--pack-only", action="store_true", help="only the character pack (littlefs.bin)")
     g.add_argument("--firmware-only", action="store_true", help="only firmware.bin")
     g.add_argument("--first-time", action="store_true", help="also bootloader, partition table, boot_app0")
+    ap.add_argument("--pack", default="mew",
+                    help="character pack: mew (littlefs.bin, default) or e.g. pikachu (littlefs-pikachu.bin)")
     ap.add_argument("--wait-min", type=float, default=20, help="minutes to wait for download mode")
     a = ap.parse_args()
 
@@ -87,7 +92,8 @@ def main():
         names = list(PARTS)
     else:
         names = ["firmware.bin", "littlefs.bin"]
-    parts = [(PARTS[n], a.release_dir / n) for n in names]
+    pack_file = "littlefs.bin" if a.pack.lower() == "mew" else f"littlefs-{a.pack.lower()}.bin"
+    parts = [(PARTS[n], a.release_dir / (pack_file if n == "littlefs.bin" else n)) for n in names]
     missing = [str(p) for _, p in parts if not p.exists()]
     if missing:
         sys.exit("missing: " + ", ".join(missing))

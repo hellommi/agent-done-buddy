@@ -171,6 +171,7 @@ class Player:
     def __init__(self):
         self.rot = {s: 0 for s in MANIFEST["states"]}
         self.state, self.gif, self.trick = None, None, False
+        self.next_trick = 0
 
     def open(self, name, t):
         self.gif = Gif.get(name)
@@ -186,6 +187,13 @@ class Player:
         self.set_state(self.state, t, force=True)
 
     def play_trick(self, name, t):
+        # A timeline written for another pack may name a file this pack lacks:
+        # then play this pack's own "tricks" in turn, as the firmware does.
+        if not name or not (PACK / name).exists():
+            tricks = MANIFEST.get("tricks") or []
+            if not tricks: return
+            name = tricks[self.next_trick % len(tricks)]
+            self.next_trick += 1
         self.trick = True
         self.open(name, t)
 
