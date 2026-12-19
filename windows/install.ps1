@@ -49,7 +49,7 @@ foreach ($a in $Agents) {
       $f = Join-Path $HomeDir '.codex\hooks.json'
       $cfg = Read-JsonFile $f
       if ($null -eq $cfg.PSObject.Properties['description']) {
-        $cfg | Add-Member -NotePropertyName description -NotePropertyValue 'agent-buddy-s3: StickS3 desk pet chimes when Codex needs approval or finishes (BuddyPing)'
+        $cfg | Add-Member -NotePropertyName description -NotePropertyValue 'agent-done-buddy: StickS3 desk pet chimes when Codex finishes or needs approval (BuddyPing)'
       }
       $cmd = Format-HookCommand $exe 'powershell'
       Set-HookGroup $cfg 'PermissionRequest' ([pscustomobject]@{ matcher = '*'; hooks = @([pscustomobject]@{ type = 'command'; command = "$cmd ask Codex --stdin"; timeout = 10 }) })

@@ -1,6 +1,8 @@
-# agent-buddy-s3
+# agent-done-buddy
 
-把 M5Stack StickS3 做成一只桌面宠物，同时当电脑上 AI agent 的提醒器：Claude 要你批准时，可以直接在设备上按键批准；Codex、Antigravity、WorkBuddy 要你批准或干完活时，它会用不同的声音叫你。
+AI agent 干完活、或者等你批准时，桌上这只小宠物会叫你，不用一直盯着屏幕等。Claude、Codex、Antigravity、WorkBuddy 各有各的提示音；Claude 要你批准时，还可以直接在设备上按键批准。没事的时候，它就自己在屏幕里玩。
+
+硬件是 M5Stack StickS3：一块带屏幕、蜂鸣器和按键的小开发板（型号里的 S3 指它用的 ESP32-S3 芯片）。
 
 固件基于 Anthropic 的 [claude-desktop-buddy](https://github.com/anthropics/claude-desktop-buddy)（MIT）的 StickS3 社区移植版 [openalchemy/claude-desktop-buddy-s3](https://github.com/openalchemy/claude-desktop-buddy-s3)（提交 `1304483`）。仓库里带梦幻、皮卡丘、伊布、耿鬼四个角色包，都是同人作品，见文末[声明](#许可和声明)。
 
@@ -8,7 +10,7 @@
 
 <p align="center"><sub>屏幕模拟画面（按固件画法重画，没有声音）：Claude 要批准 → 批准后冒爱心 → Codex 要批准 → 三家依次完成 → 小剧场</sub></p>
 
-*English: a desk pet for the M5Stack StickS3 that doubles as a notifier for AI coding agents. Claude Desktop approval prompts can be answered on the device; Codex, Antigravity and WorkBuddy hooks make it chime with a different tone per agent. Based on the community StickS3 port of Anthropic's MIT-licensed claude-desktop-buddy. Ships four fan-made character packs (Mew by default, plus Pikachu, Eevee and Gengar built from PokeAPI/sprites); they are not covered by the MIT license. Quick start below: download the release, flash with `scripts/flash.py`, pair it (in Claude Desktop, or without Claude in Windows Bluetooth settings by typing the 6-digit code the stick shows), run `windows\install.ps1`.*
+*English: a desk pet that chimes when your AI coding agents finish a turn or need your approval, with a different tone for Claude, Codex, Antigravity and WorkBuddy. It runs on the M5Stack StickS3, and Claude Desktop approval prompts can be answered on the device. Based on the community StickS3 port of Anthropic's MIT-licensed claude-desktop-buddy. Ships four fan-made character packs (Mew by default, plus Pikachu, Eevee and Gengar built from PokeAPI/sprites); they are not covered by the MIT license. Quick start below: download the release, flash with `scripts/flash.py`, pair it (in Claude Desktop, or without Claude in Windows Bluetooth settings by typing the 6-digit code the stick shows), run `windows\install.ps1`.*
 
 ## 能做什么
 
@@ -34,7 +36,7 @@
 
 ### 1. 下载固件
 
-到 [Releases](../../releases) 下载最新版的全部文件，放进一个文件夹：`firmware.bin`、`littlefs.bin`（梦幻角色包）、`littlefs-pikachu.bin` / `littlefs-eevee.bin` / `littlefs-gengar.bin`（另外三个角色包）、`bootloader.bin`、`partitions.bin`、`boot_app0.bin`、`flash.py`（`SHA256SUMS.txt` 是校验值）。这些文件由 GitHub 在线编译（见 `.github/workflows/build.yml`）。还没有发布版时，可以登录 GitHub，在 Actions 页最近一次成功的 build 里下载 `agent-buddy-s3-firmware`，下载的是 zip，先解压。
+到 [Releases](../../releases) 下载最新版的全部文件，放进一个文件夹：`firmware.bin`、`littlefs.bin`（梦幻角色包）、`littlefs-pikachu.bin` / `littlefs-eevee.bin` / `littlefs-gengar.bin`（另外三个角色包）、`bootloader.bin`、`partitions.bin`、`boot_app0.bin`、`flash.py`（`SHA256SUMS.txt` 是校验值）。这些文件由 GitHub 在线编译（见 `.github/workflows/build.yml`）。还没有发布版时，可以登录 GitHub，在 Actions 页最近一次成功的 build 里下载 `agent-done-buddy-firmware`，下载的是 zip，先解压。
 
 ### 2. 刷进设备
 
